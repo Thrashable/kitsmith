@@ -1,0 +1,3 @@
+[console_scripts]
+kitsmith-fixture = kitsmith_worker.synthetic:main
+kitsmith-worker = kitsmith_worker.flask_app:run

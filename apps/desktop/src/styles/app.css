@@ -1,0 +1,722 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #101011;
+  color: #f1f1ed;
+  line-height: 1.4;
+  font-weight: 400;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 1040px;
+  min-height: 100vh;
+  background:
+    linear-gradient(180deg, rgba(132, 90, 255, 0.06), transparent 28rem),
+    #101011;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button,
+a {
+  color: inherit;
+}
+
+.shell {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.projectRail {
+  border-right: 1px solid #2a292c;
+  background: #151517;
+  padding: 18px 14px;
+  min-height: 100vh;
+}
+
+.railHeader,
+.panelHeader,
+.assetTop,
+.progressHeader,
+.topBar,
+.topActions,
+.actionRow,
+.statusStrip {
+  display: flex;
+  align-items: center;
+}
+
+.railHeader,
+.panelHeader,
+.assetTop,
+.progressHeader,
+.topBar {
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.railHeader {
+  color: #c7c3ce;
+  font-size: 13px;
+  margin-bottom: 14px;
+}
+
+.projectList {
+  display: grid;
+  gap: 8px;
+}
+
+.projectButton {
+  width: 100%;
+  text-align: left;
+  border: 1px solid #29282c;
+  background: #1b1a1d;
+  color: #f4f2ee;
+  border-radius: 8px;
+  padding: 12px;
+  cursor: pointer;
+  transition: border-color 150ms ease, background 150ms ease, transform 150ms ease;
+}
+
+.projectButton:hover,
+.projectButton.selected {
+  border-color: #805dff;
+  background: #222027;
+}
+
+.projectButton:active {
+  transform: translateY(1px);
+}
+
+.projectName,
+.projectMeta {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.projectName {
+  font-weight: 700;
+}
+
+.projectMeta {
+  color: #aaa4b5;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.workspace {
+  min-width: 0;
+  padding: 18px 22px 30px;
+}
+
+.topBar {
+  height: 58px;
+}
+
+.topBar h1,
+.topBar p,
+.dropZone h2,
+.dropZone p,
+.progressHeader h2,
+.progressHeader p,
+.assetCard h3,
+.metric strong,
+.widePanel h2,
+.recipe h3,
+.recipe h4,
+.exportPanel h2 {
+  margin: 0;
+}
+
+.topBar h1 {
+  font-size: 22px;
+  letter-spacing: 0;
+}
+
+.topBar p,
+.dropZone p,
+.progressHeader p,
+.assetCard p,
+.stemLane p,
+.exportPanel p,
+.recipe p,
+.widePanel p {
+  color: #afaab8;
+}
+
+.topActions {
+  gap: 8px;
+}
+
+.iconButton,
+.secondaryButton,
+.dangerButton,
+.primaryAction,
+.fileButton,
+.captureButton,
+.downloadLink,
+.tabs button,
+.segmented button {
+  border: 1px solid #343139;
+  background: #1d1c20;
+  border-radius: 8px;
+  min-height: 38px;
+  padding: 0 12px;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  text-decoration: none;
+  transition: border-color 150ms ease, background 150ms ease, transform 150ms ease;
+}
+
+.iconButton {
+  width: 38px;
+  padding: 0;
+}
+
+.primaryAction {
+  width: 100%;
+  background: #f0edff;
+  color: #16131f;
+  border-color: #f0edff;
+  font-weight: 800;
+}
+
+.primaryAction.anchor {
+  width: auto;
+  padding: 0 18px;
+}
+
+.primaryAction:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.secondaryButton:hover,
+.iconButton:hover,
+.fileButton:hover,
+.captureButton:hover,
+.downloadLink:hover,
+.tabs button:hover,
+.segmented button:hover {
+  border-color: #7e67d8;
+  background: #25232b;
+}
+
+.dangerButton {
+  border-color: #7a3441;
+  color: #ffb9c4;
+}
+
+.tabs {
+  display: flex;
+  gap: 6px;
+  border-bottom: 1px solid #28262c;
+  margin: 8px 0 18px;
+  padding-bottom: 8px;
+  overflow-x: auto;
+}
+
+.tabs button {
+  min-height: 34px;
+  white-space: nowrap;
+  color: #c7c2d0;
+}
+
+.tabs button.active,
+.segmented button.active {
+  background: #2d2840;
+  border-color: #8065ff;
+  color: #ffffff;
+}
+
+.content {
+  min-height: calc(100vh - 108px);
+}
+
+.homeGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) 420px;
+  gap: 18px;
+  align-items: stretch;
+}
+
+.dropZone,
+.settingsPanel,
+.processingPanel,
+.widePanel,
+.metric,
+.assetCard,
+.stemLane,
+.recipe,
+.exportPanel {
+  border: 1px solid #2c2a30;
+  background: #171719;
+  border-radius: 8px;
+}
+
+.dropZone {
+  min-height: 540px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  border-style: dashed;
+}
+
+.dropZone.dragging {
+  border-color: #8f72ff;
+  background: #1c1a24;
+}
+
+.dropZone h2 {
+  font-size: 28px;
+}
+
+.fileButton input {
+  display: none;
+}
+
+.captureButton.recording {
+  background: #3a1b24;
+  border-color: #c85c75;
+}
+
+.settingsPanel {
+  padding: 18px;
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+
+.settingsPanel label:not(.checkRow):not(.rightsBox) {
+  display: grid;
+  gap: 7px;
+}
+
+.settingsPanel label span {
+  color: #c8c2d2;
+  font-size: 13px;
+}
+
+input,
+select {
+  width: 100%;
+  border: 1px solid #34313a;
+  background: #101012;
+  color: #f4f1ec;
+  border-radius: 7px;
+  min-height: 39px;
+  padding: 0 10px;
+}
+
+input:focus,
+select:focus,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #8b74ff;
+  outline-offset: 2px;
+}
+
+.segmented {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.checkRow,
+.rightsBox {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+}
+
+.checkRow input,
+.rightsBox input {
+  width: 16px;
+  min-height: 16px;
+  margin-top: 2px;
+}
+
+.rightsBox {
+  border: 1px solid #3a3448;
+  background: #1c1a22;
+  padding: 12px;
+  border-radius: 8px;
+}
+
+.inlineError {
+  border: 1px solid #7b3b46;
+  background: #211318;
+  color: #ffc9d1;
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 24px;
+  padding: 0 8px;
+  border-radius: 999px;
+  border: 1px solid #3a3542;
+  background: #201f24;
+  color: #d9d2e5;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.pill.good {
+  border-color: #3f6b50;
+  color: #bff1cf;
+}
+
+.pill.warn {
+  border-color: #766238;
+  color: #f4d99d;
+}
+
+.pill.bad {
+  border-color: #7c3d4a;
+  color: #ffc3cd;
+}
+
+.processingPanel {
+  padding: 22px;
+  display: grid;
+  gap: 18px;
+}
+
+.eyebrow {
+  color: #9b8ed7;
+  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.progressNumber {
+  font-size: 44px;
+  font-weight: 900;
+}
+
+.progressTrack {
+  height: 12px;
+  border-radius: 999px;
+  background: #252329;
+  overflow: hidden;
+}
+
+.progressTrack span {
+  display: block;
+  height: 100%;
+  background: #8a72ff;
+}
+
+.statusStrip {
+  flex-wrap: wrap;
+  gap: 10px;
+  color: #cec7d9;
+}
+
+.statusStrip span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid #302d35;
+  border-radius: 999px;
+  padding: 6px 9px;
+  background: #1c1b20;
+}
+
+.actionRow {
+  gap: 10px;
+}
+
+.eventLog {
+  display: grid;
+  gap: 6px;
+  border-top: 1px solid #29272e;
+  padding-top: 14px;
+}
+
+.eventLog div {
+  display: grid;
+  grid-template-columns: 88px 220px minmax(0, 1fr);
+  gap: 10px;
+  color: #a9a3b2;
+  font-size: 13px;
+}
+
+.eventLog strong {
+  color: #eee9f7;
+}
+
+.eventLog em {
+  font-style: normal;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.overviewGrid,
+.diagnosticGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.widePanel {
+  grid-column: 1 / -1;
+  padding: 16px;
+}
+
+.metric {
+  padding: 14px;
+  min-height: 116px;
+  display: grid;
+  align-content: center;
+  gap: 5px;
+}
+
+.metric span,
+.metric em {
+  color: #aaa4b3;
+  font-size: 12px;
+  font-style: normal;
+}
+
+.metric strong {
+  font-size: 24px;
+  overflow-wrap: anywhere;
+}
+
+.waveform {
+  height: 118px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 12px 0;
+}
+
+.waveform span {
+  flex: 1;
+  max-width: 6px;
+  min-width: 2px;
+  border-radius: 2px;
+  background: #6b6577;
+}
+
+.waveform.waveformActive span {
+  background: #9b82ff;
+}
+
+.sectionTimeline {
+  display: flex;
+  gap: 4px;
+  min-height: 70px;
+}
+
+.sectionTimeline div {
+  min-width: 88px;
+  border: 1px solid #37333e;
+  border-radius: 7px;
+  background: #1e1c23;
+  padding: 9px;
+}
+
+.sectionTimeline span,
+.sectionTimeline small {
+  display: block;
+}
+
+.sectionTimeline small {
+  color: #aaa4b3;
+  margin-top: 5px;
+}
+
+.warnings p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.assetGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.assetCard {
+  padding: 13px;
+  display: grid;
+  gap: 10px;
+}
+
+.assetCard h3 {
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.assetCard p {
+  margin: 0;
+  font-size: 12px;
+}
+
+.miniAudio {
+  width: 100%;
+  height: 36px;
+}
+
+.downloadLink {
+  min-height: 32px;
+  width: fit-content;
+  font-size: 13px;
+}
+
+.stemStack,
+.recipeList {
+  display: grid;
+  gap: 12px;
+}
+
+.stemLane {
+  display: grid;
+  grid-template-columns: 190px minmax(220px, 1fr) 260px 90px;
+  gap: 14px;
+  align-items: center;
+  padding: 12px;
+}
+
+.stemLane .waveform {
+  height: 76px;
+}
+
+.vocalDetails {
+  border: 1px solid #3a3448;
+  border-radius: 8px;
+  padding: 10px;
+  background: #151419;
+}
+
+.vocalDetails summary {
+  cursor: pointer;
+  color: #cec8db;
+  margin-bottom: 8px;
+}
+
+.recipe {
+  padding: 16px;
+}
+
+.recipeColumns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 12px 0;
+}
+
+.recipe h4 {
+  color: #eee9f7;
+}
+
+.matchTable {
+  display: grid;
+  gap: 8px;
+}
+
+.matchTable div,
+.providerRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 90px 220px;
+  gap: 12px;
+  align-items: center;
+  border: 1px solid #302d35;
+  border-radius: 8px;
+  background: #171719;
+  padding: 12px;
+}
+
+.matchTable span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.matchTable em,
+.providerRow span {
+  color: #aba5b5;
+  font-style: normal;
+}
+
+.exportPanel {
+  min-height: 260px;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.emptyState {
+  min-height: 260px;
+  display: grid;
+  place-items: center;
+  gap: 10px;
+  color: #aaa4b3;
+  border: 1px dashed #34313a;
+  border-radius: 8px;
+}
+
+.spin {
+  animation: spin 900ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 1180px) {
+  body {
+    min-width: 900px;
+  }
+
+  .shell {
+    grid-template-columns: 230px minmax(0, 1fr);
+  }
+
+  .homeGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .stemLane {
+    grid-template-columns: 1fr;
+  }
+
+  .overviewGrid,
+  .diagnosticGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+

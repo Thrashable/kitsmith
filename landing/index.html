@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0b12">
+<title>KitSmith — local-first producer sound-kit generator</title>
+<meta name="description" content="A local Windows desktop app that turns audio you own into a vocal-free producer sound kit — stems, one-shots, MIDI, and analysis. Nothing uploaded.">
+<style>
+  :root{
+    --bg:#f7f7fb; --surface:#ffffff; --surface2:#f0f0f6; --line:#e4e4ee;
+    --text:#16131f; --muted:#615d72; --accent:#6d4aff; --accent2:#00c2b8; --ok:#067647; --warn:#9a5b08;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0b0b12; --surface:#15131f; --surface2:#1d1a2a; --line:#2b2740;
+      --text:#eceaf6; --muted:#a39fb8; --accent:#9b85ff; --accent2:#39d9cf; --ok:#5dcaa5; --warn:#e2b15f; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:780px;margin:0 auto;padding:30px 20px 60px}
+  .badge-row{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+  .chip{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:var(--surface2);color:var(--muted);border:1px solid var(--line)}
+  .chip.win{color:var(--accent)}
+  h1{font-size:30px;font-weight:700;margin:0;letter-spacing:-.02em}
+  .lede{color:var(--muted);font-size:16px;margin:10px 0 0;max-width:60ch}
+  h2{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:36px 0 12px;display:flex;align-items:center;gap:8px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:12px 0}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:620px){.grid{grid-template-columns:1fr}}
+  ul{margin:0;padding-left:20px}
+  li{margin:5px 0}
+  .feat{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:8px 0}
+  .feat .dot{color:var(--ok);flex-shrink:0;font-weight:700}
+  .dl{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface2);margin:10px 0}
+  .dl .meta{font-size:13px}
+  .dl .name{font-weight:600}
+  .dl .sub{color:var(--muted);font-size:12px;margin-top:2px}
+  .btn{background:var(--accent);color:#fff;border:none;border-radius:10px;padding:11px 18px;font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap}
+  .btn[aria-disabled="true"]{opacity:.55;cursor:not-allowed}
+  .hash{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;color:var(--muted);word-break:break-all;background:var(--surface);border:1px dashed var(--line);border-radius:8px;padding:8px 10px;margin-top:8px}
+  .pill{display:inline-block;font-size:11px;background:var(--surface2);color:var(--muted);border-radius:6px;padding:3px 9px;margin:3px 5px 0 0;border:1px solid var(--line)}
+  .note{font-size:13px;color:var(--muted)}
+  .callout{border-left:3px solid var(--warn);background:var(--surface);border-radius:10px;padding:12px 14px;font-size:13.5px;margin:12px 0}
+  .ok{color:var(--ok);font-weight:600}
+  .shot{background:var(--surface2);border:1px dashed var(--line);border-radius:12px;padding:28px;text-align:center;color:var(--muted);font-size:13px}
+  .foot{color:var(--muted);font-size:12px;margin-top:34px;text-align:center}
+  code{background:var(--surface2);border-radius:5px;padding:1px 6px;font-size:13px}
+  .eq{display:flex;gap:3px;align-items:flex-end;height:26px}
+  .eq span{width:4px;background:linear-gradient(var(--accent),var(--accent2));border-radius:2px;animation:eq 1.1s ease-in-out infinite}
+  .eq span:nth-child(2){animation-delay:.15s}.eq span:nth-child(3){animation-delay:.3s}.eq span:nth-child(4){animation-delay:.45s}.eq span:nth-child(5){animation-delay:.6s}
+  @keyframes eq{0%,100%{height:8px}50%{height:26px}}
+  @media(prefers-reduced-motion:reduce){.eq span{animation:none;height:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="badge-row">
+    <span class="chip win">Windows desktop app</span>
+    <span class="chip">Local-first · offline</span>
+    <span class="chip">Personal project</span>
+  </div>
+
+  <div style="display:flex;align-items:center;gap:14px">
+    <div class="eq" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+    <h1>KitSmith</h1>
+  </div>
+  <p class="lede">A local Windows app that turns audio <strong>you own</strong> into a vocal-free producer <strong>sound kit</strong> — stems, sliced one-shots, MIDI, and full analysis — without uploading anything to the cloud.</p>
+
+  <h2>The problem &amp; the idea</h2>
+  <div class="card">
+    <p style="margin:0 0 8px;font-size:14.5px">Producers want stems, loops, and MIDI out of reference audio they have the rights to — but cloud tools mean uploading copyrighted audio, and they don't run offline. KitSmith does the whole pipeline <strong>on your machine</strong>: upload &rarr; separate &rarr; analyze &rarr; slice &rarr; generate MIDI &rarr; export a ZIP kit.</p>
+    <p class="note" style="margin:0">Built as a self-directed project with AI-assisted development (Codex), to prove I can ship a real cross-platform desktop app — not just a web page.</p>
+  </div>
+
+  <h2>What works locally <span class="ok" style="font-size:11px">verified 2026-06-19</span></h2>
+  <div class="card">
+    <div class="feat"><span class="dot">✓</span><div>Import WAV/FLAC/MP3/M4A/OGG, validate with <code>ffprobe</code>, copy into a managed project</div></div>
+    <div class="feat"><span class="dot">✓</span><div>Local stem separation (deterministic <code>dsp-lite</code> provider) — vocal-excluded instrumental stems</div></div>
+    <div class="feat"><span class="dot">✓</span><div>Analyze BPM, key, beat grid, sections, waveform peaks, and confidence</div></div>
+    <div class="feat"><span class="dot">✓</span><div>Slice drum/bass/melody one-shots &amp; loops; generate confidence-aware drum + melodic MIDI</div></div>
+    <div class="feat"><span class="dot">✓</span><div>Optional local sample-folder matching (returns closest matches, never copies them)</div></div>
+    <div class="feat"><span class="dot">✓</span><div>Export a ZIP kit with Markdown/HTML reports + manifest; SQLite job progress, cancellation &amp; recovery</div></div>
+    <div class="callout"><strong>Honest scope:</strong> the always-on <code>dsp-lite</code> separator is local and deterministic (not a commercial-grade six-stem model). High-quality ML separators are represented in a provider registry and are only downloaded/installed <strong>after explicit user approval</strong> — they are not bundled.</div>
+  </div>
+
+  <h2>Download (Windows 10/11 · x64)</h2>
+  <div class="card">
+    <p class="note" style="margin:0 0 6px">Two installer formats are produced by <code>scripts\build_windows.ps1</code>. The owner attaches these to a GitHub Release; verify the SHA-256 after downloading.</p>
+
+    <div class="dl">
+      <div class="meta">
+        <div class="name">KitSmith_0.1.0_x64_en-US.msi</div>
+        <div class="sub">MSI installer · 2.82 MB · v0.1.0</div>
+      </div>
+      <a class="btn" aria-disabled="true" title="Owner publishes this on a GitHub Release">Download (on release)</a>
+    </div>
+    <div class="hash">SHA-256: 0F69FBC8A0A23F036E5E6C4D6BCCA92ACFABA39DFA3A767DAEEB45509DD59E66</div>
+
+    <div class="dl">
+      <div class="meta">
+        <div class="name">KitSmith_0.1.0_x64-setup.exe</div>
+        <div class="sub">NSIS installer · 1.87 MB · v0.1.0</div>
+      </div>
+      <a class="btn" aria-disabled="true" title="Owner publishes this on a GitHub Release">Download (on release)</a>
+    </div>
+    <div class="hash">SHA-256: B34E8A81F93588616DB6AE919E4029B0082F42D4F1C2156DE640F51F4CF7D2B3</div>
+
+    <p class="note" style="margin:12px 0 0"><strong>Verify before installing</strong> (PowerShell):</p>
+    <div class="hash">Get-FileHash .\KitSmith_0.1.0_x64_en-US.msi -Algorithm SHA256</div>
+    <p class="note" style="margin:8px 0 0">Then double-click to install. The app runs fully offline; FFmpeg is bundled/used locally. No account, no internet required for the core workflow.</p>
+  </div>
+
+  <h2>Screenshots &amp; walkthrough</h2>
+  <div class="shot">
+    Add UI screenshots here (upload screen, analysis results, export tab) and a 30–60s screen-recording.<br>
+    Capture steps: see <code>docs/SCREENSHOTS.md</code> in the repo. A Playwright smoke test already drives this flow end-to-end.
+  </div>
+
+  <h2>How it's built</h2>
+  <div class="card">
+    <p style="margin:0 0 8px;font-size:14px"><strong>Three processes, one app.</strong> The hard part was making Python's DSP talk reliably to the desktop shell on Windows — so a thin Node HTTP bridge sits between a Tauri + React UI and a Python audio worker:</p>
+    <div style="margin:10px 0">
+      <span class="pill">React + TypeScript + Vite</span><span class="pill">Tauri 2 (Rust shell)</span><span class="pill">Node HTTP bridge</span><span class="pill">Python worker (librosa/scipy/numpy)</span><span class="pill">SQLite job state</span><span class="pill">Provider abstraction</span><span class="pill">Playwright smoke test</span>
+    </div>
+    <p class="note" style="margin:0">Verified locally on 2026-06-19 with <code>test_all.ps1</code> (Python pipeline tests, TS checks, frontend tests, production build, Playwright smoke) and <code>build_windows.ps1</code> (MSI + NSIS). Dependency + npm audit reported 0 vulnerabilities.</p>
+  </div>
+
+  <h2>Privacy</h2>
+  <div class="card">
+    <p style="margin:0;font-size:14px">Local-first by design: your audio is processed on your machine and never uploaded. You confirm you have the rights to the audio before processing. See <code>docs/PRIVACY_AND_RIGHTS.md</code> and <code>docs/MODELS_AND_LICENSES.md</code>.</p>
+  </div>
+
+  <h2>Status &amp; honest limitations</h2>
+  <div class="card">
+    <ul style="margin:0;font-size:14px">
+      <li><span class="ok">Working:</span> the full upload &rarr; analyze &rarr; slice &rarr; MIDI &rarr; export pipeline, with shipped MSI/NSIS installers.</li>
+      <li><span style="color:var(--warn);font-weight:600">Opt-in:</span> high-quality ML stem separation (provider slot; user-approved download).</li>
+      <li>Building from source needs Python, FFmpeg, Node, Rust, and VS Build Tools 2022 (Windows).</li>
+    </ul>
+  </div>
+
+  <p class="foot">KitSmith · a local-first, personal portfolio project · not affiliated with any company.<br>Source &amp; docs in the project repository. This page is a recruiter overview, not a hosted version of the app.</p>
+
+</div>
+</body>
+</html>
